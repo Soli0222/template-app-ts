@@ -6,7 +6,11 @@
       "include-component-in-tag": false,
       "package-name": "__APP_NAME__",
       "extra-files": [
-        {"type":"yaml","path":"charts/__APP_NAME__/Chart.yaml","jsonpath":"$.appVersion"}
+        {
+          "type": "yaml",
+          "path": "charts/__APP_NAME__/Chart.yaml",
+          "jsonpath": "$.appVersion"
+        }
       ]
     }
   }
