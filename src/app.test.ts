@@ -9,7 +9,12 @@ test('HTTP routes return health, service identity, and not found', async t => {
   const server = createServer(handler);
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
-  t.after(() => new Promise<void>((resolve, reject) => server.close(error => error ? reject(error) : resolve())));
+  t.after(
+    () =>
+      new Promise<void>((resolve, reject) =>
+        server.close(error => (error ? reject(error) : resolve())),
+      ),
+  );
   const base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
   const health = await fetch(`${base}/healthz`);
   assert.equal(health.status, 200);

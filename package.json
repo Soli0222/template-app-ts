@@ -3,14 +3,21 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": {"node": ">=24"},
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
+    "format": "prettier --write src \"*.{ts,json}\"",
+    "format:check": "prettier --check src \"*.{ts,json}\"",
+    "knip": "knip",
     "start": "node src/main.ts",
     "test": "node --test src/*.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
     "@types/node": "26.6.12",
+    "knip": "6.58.0",
+    "prettier": "3.10.3",
     "typescript": "7.1.2"
   }
 }
