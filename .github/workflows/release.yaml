@@ -19,6 +19,6 @@ jobs:
       contents: write
       pull-requests: write
       packages: write
-    uses: Soli0222/shared-workflows/.github/workflows/release-pipeline.yaml@v2.0.0
+    uses: Soli0222/shared-workflows/.github/workflows/release-pipeline.yaml@v2.1.0
     with:
-      chart-name: __APP_NAME__
+      chart-name-from-repository: true
