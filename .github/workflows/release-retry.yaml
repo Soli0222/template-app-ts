@@ -1,0 +1,24 @@
+name: Retry Release Publish
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Existing published release version without v
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  retry:
+    if: github.event.repository.is_template == false
+    permissions:
+      contents: write
+      pull-requests: write
+      packages: write
+    uses: Soli0222/shared-workflows/.github/workflows/release-retry.yaml@v2.0.0
+    with:
+      version: ${{ inputs.version }}
+      chart-name: __APP_NAME__

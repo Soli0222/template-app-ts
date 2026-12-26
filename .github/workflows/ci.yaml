@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Initialize the test checkout if needed
+        env:
+          CHECK_REPOSITORY: ${{ github.event.repository.is_template && 'template-check/example' || github.repository }}
+        run: |
+          if [[ -f .github/template/init.py ]]; then
+            python3 .github/template/init.py --repository "$CHECK_REPOSITORY"
+          fi
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version: '26.13.1'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm test
+      - uses: azure/setup-helm@v5.1.0
+      - run: helm lint --strict charts/* && helm template test charts/* > /dev/null
+      - run: docker build --tag template-check .
+  chart-guard:
+    if: github.event_name == 'pull_request' && github.event.repository.is_template == false
+    uses: Soli0222/shared-workflows/.github/workflows/chart-guard.yaml@v2.0.0
+    with:
+      chart-name: __APP_NAME__
